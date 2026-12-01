@@ -84,7 +84,7 @@ export const projects = [
         ['담당', '기획 · 설계 · 개발 · 배포 · 운영'],
         ['배포', 'AWS EC2'],
       ],
-      demo: { src: 'video/workflow-demo.mp4', poster: 'video/workflow-demo.jpg', text: 'WorkFlow 시연 영상 · 음성 설명 포함' },
+      demo: { src: 'video/workflow-demo-2.mp4', poster: 'video/workflow-demo-2.jpg', text: 'WorkFlow 시연 영상' },
       architecture: [
         {
           title: '시스템 구조',
