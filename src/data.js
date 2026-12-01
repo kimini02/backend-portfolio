@@ -385,6 +385,7 @@ export const projects = [
   {
     title: '전주비빔밥축제 웹사이트',
     slug: 'bibimbap-festival',
+    hidden: true, // 잠시 숨김. 이 줄을 지우면 다시 보입니다
     tag: '미래내일 일경험 · 정글웹 서포터즈 우수상',
     image: 'img/projects/bibimbap/main.jpg',
     text: '미래내일 일경험으로 전주시청에서 2024 전주비빔밥축제 공식 웹사이트를 만들고 운영했습니다. 이 활동으로 정글웹 서포터즈 우수상을 받았습니다.',
