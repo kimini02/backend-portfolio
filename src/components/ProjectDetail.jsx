@@ -58,6 +58,59 @@ function Case({ c }) {
   )
 }
 
+/** Only the parts a project has, numbered in order. */
+function sections(d) {
+  const out = []
+  if (d.background) out.push(['기획 배경', (
+    <dl className="pd-meta pd-bg">{d.background.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  )])
+  if (d.screens?.length) out.push(['프로젝트 화면', (
+    <div className="pd-shots">
+      {d.screens.map((s) => (
+        <figure className="pd-shot" key={s.src}>
+          <a href={s.src} target="_blank" rel="noreferrer" aria-label={`${s.title} 크게 보기`}><img src={s.src} alt={s.title} /></a>
+          <figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+  )])
+  if (d.architecture?.length) out.push([d.architectureTitle ?? (d.stack ? '아키텍처 설계' : '콘텐츠 설계'), d.architecture.map((a) => (
+    <figure className="pd-fig" key={a.title}>
+      <figcaption><h3>{a.title}</h3><p>{a.text}</p></figcaption>
+      {a.image && <a className="pd-fig-img" href={a.image} target="_blank" rel="noreferrer" aria-label={`${a.title} 크게 보기`}><img src={a.image} alt={a.title} /></a>}
+      {a.flow && <ol className="pd-flow">{a.flow.map(([t, x]) => <li key={t}><b>{t}</b><span>{x}</span></li>)}</ol>}
+    </figure>
+  ))])
+  if (d.stack?.length) out.push(['기술 스택', (
+    <>
+      <p className="pd-note">{d.stackNote}</p>
+      <div className="pd-stack">
+        {d.stack.map((g) => (
+          <div className="pd-stack-row" key={g.group}>
+            <div className="pd-stack-name">{g.group}{g.mine && <span className="pd-mine">담당</span>}</div>
+            <div className="chips">{g.items.map((t) => <span key={t}>{t}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </>
+  )])
+  if (d.work?.length) out.push([d.stack ? '내가 구현한 것' : '내가 한 일', (
+    <>
+      <div className="pd-work">
+        {d.work.map((g) => (
+          <div key={g.group}>
+            <h3>{g.group}</h3>
+            <ul>{g.items.map(([t, x, api]) => <li key={t}><b>{t}</b><span>{api && <Api api={api} />}{x}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      {d.workNote && <p className="pd-cond">{d.workNote}</p>}
+    </>
+  )])
+  if (d.troubles?.length) out.push([d.stack ? '트러블슈팅' : '기획 포인트', <div className="pd-cases">{d.troubles.map((c) => <Case key={c.title} c={c} />)}</div>])
+  return out
+}
+
 /** Full-screen case study for one project. Sits above the page so closing returns to the same scroll position. */
 export default function ProjectDetail({ project: p, onClose }) {
   const root = useRef(null)
@@ -101,54 +154,7 @@ export default function ProjectDetail({ project: p, onClose }) {
           {p.video && <Video id={p.video} title={p.title} />}
         </header>
 
-        <Section no="01" title="프로젝트 화면">
-          <div className="pd-shots">
-            {d.screens.map((s) => (
-              <figure className="pd-shot" key={s.src}>
-                <a href={s.src} target="_blank" rel="noreferrer" aria-label={`${s.title} 크게 보기`}><img src={s.src} alt={s.title} /></a>
-                <figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption>
-              </figure>
-            ))}
-          </div>
-        </Section>
-
-        <Section no="02" title="아키텍처 설계">
-          {d.architecture.map((a) => (
-            <figure className="pd-fig" key={a.title}>
-              <figcaption><h3>{a.title}</h3><p>{a.text}</p></figcaption>
-              {a.image && <a className="pd-fig-img" href={a.image} target="_blank" rel="noreferrer" aria-label={`${a.title} 크게 보기`}><img src={a.image} alt={a.title} /></a>}
-              {a.flow && <ol className="pd-flow">{a.flow.map(([t, x]) => <li key={t}><b>{t}</b><span>{x}</span></li>)}</ol>}
-            </figure>
-          ))}
-        </Section>
-
-        <Section no="03" title="기술 스택">
-          <p className="pd-note">{d.stackNote}</p>
-          <div className="pd-stack">
-            {d.stack.map((g) => (
-              <div className="pd-stack-row" key={g.group}>
-                <div className="pd-stack-name">{g.group}{g.mine && <span className="pd-mine">담당</span>}</div>
-                <div className="chips">{g.items.map((t) => <span key={t}>{t}</span>)}</div>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section no="04" title="내가 구현한 것">
-          <div className="pd-work">
-            {d.work.map((g) => (
-              <div key={g.group}>
-                <h3>{g.group}</h3>
-                <ul>{g.items.map(([t, x, api]) => <li key={t}><b>{t}</b><span>{api && <Api api={api} />}{x}</span></li>)}</ul>
-              </div>
-            ))}
-          </div>
-          {d.workNote && <p className="pd-cond">{d.workNote}</p>}
-        </Section>
-
-        <Section no="05" title="트러블슈팅">
-          <div className="pd-cases">{d.troubles.map((c) => <Case key={c.title} c={c} />)}</div>
-        </Section>
+        {sections(d).map(([title, body], i) => <Section key={title} no={String(i + 1).padStart(2, '0')} title={title}>{body}</Section>)}
       </div>
     </div>,
     document.body,

@@ -48,7 +48,6 @@ export default function Hero({ ready }) {
         <div className="hr-visual">
           <div className="hr-blob" />
           <img className="hr-clover" src={clover} alt="세잎클로버" />
-          <p className="hr-tagline" aria-hidden="true"><span>세잎클로버</span> 같이<br /><span>초록색</span>의 사람.</p>
         </div>
       </div>
     </section>

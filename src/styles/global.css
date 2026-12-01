@@ -474,3 +474,7 @@ main { overflow-x: clip; }
 .pd-case-imgs a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 .pd-case-imgs img { width: 100%; height: auto; }
 @media (max-width: 760px) { .pd-nums b { white-space: normal; } }
+.pd-bg { margin-top: 0; flex-direction: column; }
+.pd-bg div { flex: none; display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+.pd-bg dd { margin-top: 0; font-weight: 500; line-height: 1.65; }
+@media (max-width: 760px) { .pd-bg div { grid-template-columns: 1fr; gap: 2px; } }
