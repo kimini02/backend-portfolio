@@ -10,7 +10,7 @@ export const profile = {
   full: '김민희',
   role: '백엔드 개발자',
   email: 'alsgmlwin513@gmail.com',
-  intro: '기능을 만든 뒤 동시 요청과 쌓인 데이터로 직접 재현하고, 측정한 근거로 고칩니다.',
+  intro: '게임콘텐츠학과 1·2학년 때 컴퓨터공학부 과정에서 프로그래밍과 자료구조, 데이터베이스의 기초를 배우며 기본기를 다졌고, 지금은 AI 채팅을 갖춘 사내 그룹웨어를 직접 배포하고 운영하고 있습니다.',
   github: 'https://github.com/kimini02',
   blog: 'https://mini-0923.tistory.com',
   resume: '', // 공개 배포에서는 숨김 (원본: private-pdfs/resume.pdf, 휴대폰 번호 포함)
