@@ -478,3 +478,21 @@ main { overflow-x: clip; }
 .pd-bg div { flex: none; display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
 .pd-bg dd { margin-top: 0; font-weight: 500; line-height: 1.65; }
 @media (max-width: 760px) { .pd-bg div { grid-template-columns: 1fr; gap: 2px; } }
+.pd-demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; background: #12201A; box-shadow: var(--shadow); }
+.pd-demo figcaption { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+
+/* ═════════ Intro (세잎클로버 같이 초록색의 사람.) ═════════ */
+.loader.intro { background: #1B1D1C; color: #fff; overflow: hidden; }
+.in-stage { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 96px); padding: 0 var(--gx); }
+.in-clover { width: clamp(150px, 26vw, 380px); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5)); }
+.in-title { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6.4vw, 104px); line-height: 1.12; letter-spacing: -0.045em; }
+.in-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.in-line > span { display: block; }
+.in-title em { font-style: normal; color: #34D27B; }
+.in-name { margin-top: clamp(18px, 3vh, 34px); font-size: 14px; color: rgba(255, 255, 255, 0.55); }
+.in-name b { margin-right: 10px; color: #fff; }
+.in-wipe { position: absolute; inset: 0; background: var(--coral); clip-path: circle(0px at 50% 50%); pointer-events: none; }
+@media (max-width: 700px) {
+  .in-stage { flex-direction: column; align-items: flex-start; }
+  .in-clover { width: 150px; }
+}

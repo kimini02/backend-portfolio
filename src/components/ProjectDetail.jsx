@@ -64,7 +64,13 @@ function sections(d) {
   if (d.background) out.push(['기획 배경', (
     <dl className="pd-meta pd-bg">{d.background.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   )])
-  if (d.screens?.length) out.push(['프로젝트 화면', (
+  if (d.demo) out.push(['프로젝트 화면', (
+    <figure className="pd-demo">
+      <video src={d.demo.src} poster={d.demo.poster} controls preload="none" playsInline />
+      {d.demo.text && <figcaption>{d.demo.text}</figcaption>}
+    </figure>
+  )])
+  else if (d.screens?.length) out.push(['프로젝트 화면', (
     <div className="pd-shots">
       {d.screens.map((s) => (
         <figure className="pd-shot" key={s.src}>

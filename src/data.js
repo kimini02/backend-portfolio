@@ -84,14 +84,7 @@ export const projects = [
         ['담당', '기획 · 설계 · 개발 · 배포 · 운영'],
         ['배포', 'AWS EC2'],
       ],
-      screens: [
-        { src: 'img/projects/workflow/screen-home.jpg', title: '직원 홈', text: '오늘 근태, 결재 대기, 할 일을 한 화면에 모았습니다.' },
-        { src: 'img/projects/workflow/screen-leave.jpg', title: '휴가 신청', text: '결재선과 남은 연차를 보며 신청합니다.' },
-        { src: 'img/projects/workflow/screen-approval.jpg', title: '결재 문서', text: '결재선 진행 상태와 처리 이력을 확인합니다.' },
-        { src: 'img/projects/workflow/screen-attendance.jpg', title: '월간 근태', text: '날짜별 판정과 판정 근거를 보여 줍니다.' },
-        { src: 'img/projects/workflow/screen-kanban.jpg', title: '칸반 보드', text: '업무 카드를 끌어 상태를 옮깁니다.' },
-        { src: 'img/projects/workflow/screen-department.jpg', title: '부서 관리', text: '부서별 근무시간 등 관리자 설정을 다룹니다.' },
-      ],
+      demo: { src: 'video/workflow-demo.mp4', poster: 'video/workflow-demo.jpg', text: 'WorkFlow 시연 영상 · 음성 설명 포함' },
       architecture: [
         {
           title: '시스템 구조',
@@ -409,7 +402,6 @@ export const projects = [
         ['성과', '정글웹 서포터즈 우수상'],
       ],
       screens: [
-        { src: 'img/projects/bibimbap/main.jpg', title: '메인 화면', text: '웹 빌더로 만든 메인 화면입니다.' },
         { src: 'img/projects/bibimbap/notice.jpg', title: '공지사항 게시판', text: '축제 공지사항을 게시했습니다.' },
         { src: 'img/projects/bibimbap/admin.jpg', title: '관리자 · 상점 기본 설정', text: '상점(예약) 기본 정보 등 관리자 화면을 설정했습니다.' },
       ],
