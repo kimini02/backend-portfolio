@@ -5,3 +5,4 @@ dist
 .env
 .vscode
 private-pdfs
+.claude

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, goTo } from '../lib/motion'
-import { profile, heroCounts, lookFrames } from '../data'
-import LookAt from './LookAt'
+import { profile, heroCounts, clover } from '../data'
 import { Squiggle, Spark } from './Bits'
 
 export default function Hero({ ready }) {
@@ -15,7 +14,8 @@ export default function Hero({ ready }) {
       .to('.hr-name .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.6)
       .from('.hr-sub, .hr-counts, .hr-ctas', { y: 30, opacity: 0, stagger: 0.1, duration: 1 }, 0.4)
       .from('.hr-blob', { scale: 0.6, opacity: 0, duration: 1.4, ease: 'elastic.out(1, 0.7)' }, 0.1)
-      .from('.hr-person', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0.3)
+      .from('.hr-clover', { yPercent: 25, rotate: -18, opacity: 0, duration: 1.4, ease: 'back.out(1.4)' }, 0.3)
+      .add(() => gsap.to('.hr-clover', { rotate: 3, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' }))
   }, { scope: root, dependencies: [ready] })
 
   useGSAP(() => {
@@ -47,7 +47,8 @@ export default function Hero({ ready }) {
 
         <div className="hr-visual">
           <div className="hr-blob" />
-          <LookAt from={lookFrames.from} to={lookFrames.to} className="hr-person" label={profile.full} />
+          <img className="hr-clover" src={clover} alt="세잎클로버" />
+          <p className="hr-tagline" aria-hidden="true"><span>세잎클로버</span> 같이<br /><span>초록색</span>의 사람.</p>
         </div>
       </div>
     </section>

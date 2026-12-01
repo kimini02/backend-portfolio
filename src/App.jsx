@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { startScroll, lenis, ScrollTrigger } from './lib/motion'
-import { lookFrames } from './data'
+import { clover } from './data'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Concept from './components/Concept'
 import About from './components/About'
 import Work from './components/Work'
 import Journey from './components/Journey'
@@ -20,11 +21,10 @@ export default function App() {
 
   useEffect(() => {
     startScroll()
-    const dir = innerWidth < 820 ? 'sm' : 'lg'
     const t0 = performance.now()
     Promise.all([
       document.fonts?.ready,
-      load(`${BASE}img/stickers/${dir}/f${String(lookFrames.from).padStart(3, '0')}.webp`),
+      load(`${BASE}${clover}`),
     ]).then(() => setTimeout(() => setLoaded(true), Math.max(0, 1500 - (performance.now() - t0))))
   }, [])
 
@@ -36,6 +36,7 @@ export default function App() {
       <Nav ready={ready} />
       <main>
         <Hero ready={ready} />
+        <Concept />
         <About />
         <Work />
         <Journey />

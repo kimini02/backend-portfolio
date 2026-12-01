@@ -46,9 +46,14 @@ function Case({ c }) {
           ))}
         </div>
       )}
+      {c.image && (
+        <div className="pd-case-imgs">
+          {[].concat(c.image).map((src) => <a key={src} href={src} target="_blank" rel="noreferrer" aria-label="그림 크게 보기"><img src={src} alt="" loading="lazy" /></a>)}
+        </div>
+      )}
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {c.condition && <p className="pd-cond">{c.condition}</p>}
-      {c.link && <a className="wk-link" href={c.link} target="_blank" rel="noreferrer">기술 블로그에서 자세히 보기 <span>↗</span></a>}
+      {c.link && <a className="wk-link" href={c.link} target="_blank" rel="noreferrer">{c.linkLabel ?? '기술 블로그에서 자세히 보기'} <span>↗</span></a>}
     </article>
   )
 }
