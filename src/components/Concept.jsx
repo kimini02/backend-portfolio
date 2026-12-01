@@ -20,7 +20,7 @@ export default function Concept() {
       <img className="cc-leaf" src="img/clover/clover-soft.webp" alt="" aria-hidden="true" />
       <div className="wrap">
         <div className="sec-head cc-head">
-          <span className="pill pill-dark">포트폴리오의 콘셉트</span>
+          <span className="pill">포트폴리오의 콘셉트</span>
           <h2 className="h2">{concept.title[0]}<br /><span className="hl">{concept.title[1]}</span></h2>
         </div>
         <div className="cc-grid">

@@ -451,18 +451,14 @@ main { overflow-x: clip; }
 }
 
 /* ═════════ Concept (세잎클로버) ═════════ */
-.concept { --sec-bg: #1B1D1C; color: #F2F5F3; overflow: hidden; }
-.concept .wave { filter: none; }
-.concept .h2 { color: #fff; }
-.concept .hl { color: #34D27B; }
-.pill-dark { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); color: #DCE7E0; box-shadow: none; }
-.cc-leaf { position: absolute; right: -6%; top: 8%; width: min(46vw, 620px); opacity: 0.16; pointer-events: none; rotate: 12deg; }
+.concept { --sec-bg: var(--white); overflow-x: clip; }
+.cc-leaf { position: absolute; right: -6%; top: 8%; width: min(46vw, 620px); opacity: 0.12; pointer-events: none; rotate: 12deg; }
 .cc-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
-.cc-no { display: grid; place-items: center; width: 46px; height: 52px; border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%; background: #34D27B; color: #10251A; font-family: var(--display); font-weight: 800; font-size: 18px; }
+.cc-no { display: grid; place-items: center; width: 46px; height: 52px; border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%; background: var(--coral); color: var(--white); font-family: var(--display); font-weight: 800; font-size: 18px; }
 .cc-item h3 { margin: 26px 0 18px; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; }
-.cc-item h3 span { color: #34D27B; }
-.cc-item p { margin-top: 12px; max-width: 30em; color: rgba(242, 245, 243, 0.78); line-height: 1.8; }
-.cc-item em { font-style: normal; color: #34D27B; }
+.cc-item h3 span { color: var(--coral); }
+.cc-item p { margin-top: 12px; max-width: 30em; color: var(--muted); line-height: 1.8; }
+.cc-item em { font-style: normal; font-weight: 600; color: var(--coral-d); }
 @media (max-width: 760px) {
   .cc-grid { grid-template-columns: 1fr; }
   .hr-clover { width: min(62%, 300px); bottom: 10%; }
