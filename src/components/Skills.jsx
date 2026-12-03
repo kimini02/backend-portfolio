@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { gsap, useGSAP, Draggable } from '../lib/motion'
+import { gsap, useGSAP, Draggable, touch } from '../lib/motion'
 import { skills } from '../data'
 import { Squiggle } from './Bits'
 import Wave from './Wave'
@@ -54,6 +54,7 @@ export default function Skills() {
   useGSAP(() => {
     gsap.to('.sk-title .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.sk-title', start: 'top 80%' } })
     gsap.from('.skill', { scale: 0, stagger: { each: 0.03, from: 'random' }, duration: 0.7, ease: 'back.out(2.6)', scrollTrigger: { trigger: board.current, start: 'top 80%' } })
+    if (touch || innerWidth < 700) return // 휴대폰에서는 스티커를 끌지 않고 화면이 스크롤되게 둡니다
     Draggable.create('.skill', {
       bounds: board.current,
       onPress() { gsap.to(this.target, { scale: 1.15, rotate: 0, zIndex: 5, duration: 0.2 }) },

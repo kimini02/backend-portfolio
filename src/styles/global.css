@@ -492,3 +492,15 @@ main { overflow-x: clip; }
   .in-stage { flex-direction: column; align-items: flex-start; }
   .in-clover { width: 150px; }
 }
+
+/* ═════════ 모바일 정리 ═════════ */
+html.scroll-lock, html.scroll-lock body, html.pd-open, html.pd-open body { overflow: hidden; }
+@media (hover: none), (pointer: coarse) {
+  .skill { touch-action: auto; cursor: default; }
+}
+@media (max-width: 760px) {
+  .section { padding-block: 64px; }
+  .hr-visual { height: 42vh; }
+  .jr-item, .jr-item.flip { margin-bottom: 56px; }
+  .ms-nums-head { margin-top: 72px; }
+}

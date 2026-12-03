@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { startScroll, lenis, ScrollTrigger } from './lib/motion'
+import { startScroll, releaseScroll, ScrollTrigger } from './lib/motion'
 import { clover } from './data'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
@@ -28,7 +28,7 @@ export default function App() {
     ]).then(() => setTimeout(() => setLoaded(true), Math.max(0, 1500 - (performance.now() - t0))))
   }, [])
 
-  const finish = () => { setReady(true); lenis?.start(); ScrollTrigger.refresh() }
+  const finish = () => { setReady(true); releaseScroll(); ScrollTrigger.refresh() }
 
   return (
     <>

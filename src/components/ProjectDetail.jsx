@@ -126,6 +126,7 @@ export default function ProjectDetail({ project: p, onClose }) {
     const behind = [document.querySelector('main'), document.querySelector('.nav')]
     const returnTo = document.activeElement
     lenis?.stop()
+    document.documentElement.classList.add('pd-open')
     behind.forEach((el) => { if (el) el.inert = true })
     root.current.focus({ preventScroll: true })
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
@@ -134,6 +135,7 @@ export default function ProjectDetail({ project: p, onClose }) {
       removeEventListener('keydown', onKey)
       behind.forEach((el) => { if (el) el.inert = false })
       lenis?.start()
+      document.documentElement.classList.remove('pd-open')
       returnTo?.focus?.({ preventScroll: true })
     }
   }, [onClose])
